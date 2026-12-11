@@ -1,0 +1,11 @@
+# 名人讲故事应用依赖（Python 3.10+，本机实测 Python 3.13）
+gradio>=4.44            # Web 界面（Blocks / Dropdown / Slider / Audio / File 等）
+openai>=1.40            # OpenAI 风格 Chat Completions SDK
+python-dotenv>=1.0      # 从 .env 安全读取 API Key
+requests>=2.31          # 兼容 TTS 接口 / 声音复刻接口 HTTP 调用
+edge-tts>=6.1           # 无需密钥的在线中文神经网络语音（课堂演示默认通道）
+pydub>=0.25             # 长文本分段合成后的音频拼接（需要系统 ffmpeg）
+# 可选：
+# dashscope>=1.20       # 阿里云百炼 TTS（CosyVoice / Sambert）
+# oss2>=2.18            # 声音克隆样本上传到 OSS
+# playwright>=1.45      # 界面自动化测试与截图

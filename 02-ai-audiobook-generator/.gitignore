@@ -1,0 +1,13 @@
+# 敏感配置：真实 API Key / AccessKey 只允许放在本机 .env
+.env
+
+# 运行产生的临时目录与缓存
+.chrome_profile/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# 可选：音频产物较大，如需提交作业包可注释掉下面两行
+# outputs/audio/
+# outputs/voice_samples/

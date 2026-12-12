@@ -52,6 +52,19 @@
 └── out/                    # 全部指标 json、图表 png、日志 txt
 ```
 
+## 界面预览
+
+Streamlit 三页签：公告解析（双任务概率分布 + 低置信度人工复核提示）、类案检索（相似度排序）、语料概览。
+
+![界面截图](out/app_shot.png)
+
+主模型混淆矩阵与低资源曲线：
+
+<p align="center">
+  <img src="out/fig_confusion.png" width="46%" />
+  <img src="out/fig_lowresource.png" width="50%" />
+</p>
+
 ## 主要结果
 
 ### 分类（测试集 302 条，按案件分组，案件完全未见过）

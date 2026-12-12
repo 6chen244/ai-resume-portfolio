@@ -1,0 +1,122 @@
+
+=== bert_mt: 主实验: 多任务 BERT, 仅正文 ===
+     ep1 loss=2.2770 val_macroF1=0.0852 (26s)
+     ep2 loss=1.5723 val_macroF1=0.3441 (53s)
+     ep3 loss=1.0623 val_macroF1=0.4505 (79s)
+     ep4 loss=0.7071 val_macroF1=0.6878 (106s)
+     ep5 loss=0.4836 val_macroF1=0.8367 (132s)
+     ep6 loss=0.3564 val_macroF1=0.8771 (158s)
+     ep7 loss=0.2736 val_macroF1=0.8471 (185s)
+     ep8 loss=0.2191 val_macroF1=0.8590 (211s)
+   概率已保存 -> out/probs_bert_mt.npz
+   [bert_mt] acc=0.9272  macro-F1=0.8150  weighted-F1=0.9122
+   模型已保存 -> out/model
+   用时 231s
+
+=== bert_mt_s1: 主实验 随机种子1 ===
+     ep1 loss=2.3271 val_macroF1=0.0852 (26s)
+     ep2 loss=1.6151 val_macroF1=0.2557 (53s)
+     ep3 loss=1.1143 val_macroF1=0.4747 (79s)
+     ep4 loss=0.7374 val_macroF1=0.6258 (105s)
+     ep5 loss=0.5052 val_macroF1=0.8589 (132s)
+     ep6 loss=0.3752 val_macroF1=0.8344 (158s)
+     ep7 loss=0.2735 val_macroF1=0.8829 (184s)
+     ep8 loss=0.2277 val_macroF1=0.8737 (211s)
+   [bert_mt_s1] acc=0.9470  macro-F1=0.8563  weighted-F1=0.9369
+   用时 225s
+
+=== bert_mt_s2: 主实验 随机种子2 ===
+     ep1 loss=2.4251 val_macroF1=0.0852 (26s)
+     ep2 loss=1.5903 val_macroF1=0.3576 (53s)
+     ep3 loss=1.0792 val_macroF1=0.5007 (79s)
+     ep4 loss=0.7547 val_macroF1=0.6522 (105s)
+     ep5 loss=0.5388 val_macroF1=0.8243 (132s)
+     ep6 loss=0.3873 val_macroF1=0.9060 (158s)
+     ep7 loss=0.2799 val_macroF1=0.9181 (184s)
+     ep8 loss=0.2258 val_macroF1=0.9181 (211s)
+   [bert_mt_s2] acc=0.9371  macro-F1=0.8449  weighted-F1=0.9271
+   用时 225s
+
+=== bert_st: 消融: 单任务(仅阶段) ===
+     ep1 loss=2.2770 val_macroF1=0.0852 (26s)
+     ep2 loss=1.5724 val_macroF1=0.3441 (53s)
+     ep3 loss=1.0622 val_macroF1=0.4505 (79s)
+     ep4 loss=0.7071 val_macroF1=0.6878 (105s)
+     ep5 loss=0.4836 val_macroF1=0.8367 (132s)
+     ep6 loss=0.3564 val_macroF1=0.8771 (158s)
+     ep7 loss=0.2736 val_macroF1=0.8471 (185s)
+     ep8 loss=0.2190 val_macroF1=0.8590 (211s)
+   [bert_st] acc=0.9272  macro-F1=0.8150  weighted-F1=0.9122
+   用时 226s
+
+=== bert_mt_title: 消融: 输入含标题(泄漏检验) ===
+     ep1 loss=2.2766 val_macroF1=0.0852 (27s)
+     ep2 loss=1.5816 val_macroF1=0.3302 (53s)
+     ep3 loss=1.0610 val_macroF1=0.4534 (81s)
+     ep4 loss=0.6938 val_macroF1=0.7884 (108s)
+     ep5 loss=0.4535 val_macroF1=0.8827 (135s)
+     ep6 loss=0.3109 val_macroF1=0.8968 (162s)
+     ep7 loss=0.2303 val_macroF1=0.8633 (189s)
+     ep8 loss=0.1634 val_macroF1=0.8999 (216s)
+   [bert_mt_title] acc=0.9603  macro-F1=0.8526  weighted-F1=0.9446
+   用时 231s
+
+=== bert_mt_256: 消融: 截断 256 ===
+     ep1 loss=2.3003 val_macroF1=0.0852 (13s)
+     ep2 loss=1.6002 val_macroF1=0.3803 (27s)
+     ep3 loss=1.0698 val_macroF1=0.4397 (40s)
+     ep4 loss=0.7535 val_macroF1=0.6832 (54s)
+     ep5 loss=0.5728 val_macroF1=0.7751 (67s)
+     ep6 loss=0.4533 val_macroF1=0.8004 (81s)
+     ep7 loss=0.3825 val_macroF1=0.8609 (95s)
+     ep8 loss=0.3117 val_macroF1=0.8528 (109s)
+   [bert_mt_256] acc=0.9040  macro-F1=0.7670  weighted-F1=0.8892
+   用时 123s
+
+=== bert_mt_ad: 迁移: 仅反倾销训练, 测其他措施 ===
+     ep1 loss=2.1784 val_macroF1=0.0870 (23s)
+     ep2 loss=1.3437 val_macroF1=0.2363 (46s)
+     ep3 loss=0.8077 val_macroF1=0.3847 (68s)
+     ep4 loss=0.4502 val_macroF1=0.5417 (91s)
+     ep5 loss=0.2886 val_macroF1=0.5981 (114s)
+     ep6 loss=0.1878 val_macroF1=0.5988 (138s)
+     ep7 loss=0.1301 val_macroF1=0.5994 (161s)
+     ep8 loss=0.0960 val_macroF1=0.6548 (184s)
+   [bert_mt_ad] acc=0.7885  macro-F1=0.6953  weighted-F1=0.7742
+   用时 199s
+
+=== bert_mt_f10: 低资源: 10% 训练数据 ===
+     ep1 loss=2.5569 val_macroF1=0.0852 (5s)
+     ep2 loss=1.8169 val_macroF1=0.1686 (9s)
+     ep3 loss=1.4075 val_macroF1=0.4046 (13s)
+     ep4 loss=1.0203 val_macroF1=0.4962 (18s)
+     ep5 loss=0.7524 val_macroF1=0.4447 (22s)
+     ep6 loss=0.5716 val_macroF1=0.6402 (26s)
+     ep7 loss=0.3524 val_macroF1=0.7122 (31s)
+     ep8 loss=0.2375 val_macroF1=0.7229 (35s)
+   [bert_mt_f10] acc=0.8411  macro-F1=0.6997  weighted-F1=0.8356
+   用时 55s
+
+=== bert_mt_f25: 低资源: 25% 训练数据 ===
+     ep1 loss=2.4054 val_macroF1=0.0852 (8s)
+     ep2 loss=1.6960 val_macroF1=0.2803 (17s)
+     ep3 loss=1.2533 val_macroF1=0.4012 (25s)
+     ep4 loss=0.8480 val_macroF1=0.3801 (33s)
+     ep5 loss=0.6188 val_macroF1=0.5995 (41s)
+     ep6 loss=0.4393 val_macroF1=0.7898 (49s)
+     ep7 loss=0.2755 val_macroF1=0.8185 (58s)
+     ep8 loss=0.1979 val_macroF1=0.8372 (66s)
+   [bert_mt_f25] acc=0.9238  macro-F1=0.8040  weighted-F1=0.9078
+   用时 82s
+
+=== bert_mt_f50: 低资源: 50% 训练数据 ===
+     ep1 loss=2.3415 val_macroF1=0.0852 (15s)
+     ep2 loss=1.6467 val_macroF1=0.1725 (30s)
+     ep3 loss=1.1527 val_macroF1=0.4641 (44s)
+     ep4 loss=0.7747 val_macroF1=0.7195 (59s)
+     ep5 loss=0.5039 val_macroF1=0.8461 (74s)
+     ep6 loss=0.3538 val_macroF1=0.8492 (88s)
+     ep7 loss=0.2451 val_macroF1=0.8711 (103s)
+     ep8 loss=0.1860 val_macroF1=0.8730 (117s)
+   [bert_mt_f50] acc=0.9371  macro-F1=0.8249  weighted-F1=0.9218
+   用时 137s

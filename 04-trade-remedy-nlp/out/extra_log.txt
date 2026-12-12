@@ -1,0 +1,25 @@
+=== bert_st (修正后) ===
+  ep1 loss=1.6658 val_macroF1=0.0852 (28s)
+  ep2 loss=1.2508 val_macroF1=0.5267 (56s)
+  ep3 loss=0.7614 val_macroF1=0.6337 (82s)
+  ep4 loss=0.4504 val_macroF1=0.7716 (110s)
+  ep5 loss=0.2776 val_macroF1=0.8594 (137s)
+  ep6 loss=0.1948 val_macroF1=0.8772 (164s)
+  ep7 loss=0.1513 val_macroF1=0.8966 (191s)
+  ep8 loss=0.1201 val_macroF1=0.8765 (220s)
+[bert_st] acc=0.9371  macro-F1=0.8426  weighted-F1=0.9276
+=== hybrid 特征级混合 ===
+[仅词法 TF-IDF (C=2.0)] acc=0.9636  macro-F1=0.8960  weighted-F1=0.9553
+[仅语义 CLS (C=0.5)] acc=0.9305  macro-F1=0.8440  weighted-F1=0.9238
+[词法+语义 拼接 (C=2.0)] acc=0.9570  macro-F1=0.8874  weighted-F1=0.9488
+已保存 -> out/metrics_hybrid.json
+=== retrieval 类案检索 ===
+索引规模: 1523 份公告
+R1 同案关联 查询数: 270
+R2 同类案件 查询数: 202
+
+  {'name': 'TF-IDF/R1同案关联', 'n_query': 270, 'R@5': 0.563, 'MRR@10': 0.4433, 'nDCG@10': 0.2299}
+  {'name': 'TF-IDF/R2同类案件', 'n_query': 202, 'R@5': 0.7277, 'MRR@10': 0.5818, 'nDCG@10': 0.4748}
+  {'name': 'BGE/R1同案关联', 'n_query': 270, 'R@5': 0.8037, 'MRR@10': 0.6284, 'nDCG@10': 0.4687}
+  {'name': 'BGE/R2同类案件', 'n_query': 202, 'R@5': 0.8317, 'MRR@10': 0.6821, 'nDCG@10': 0.6354}
+指标已保存 -> out/metrics_retrieval.json

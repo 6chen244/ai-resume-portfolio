@@ -1,6 +1,6 @@
 # AI Resume Portfolio
 
-大模型 / AI 应用开发方向的简历作品集。本仓库只收录 3 个可写进简历的项目，所有 API Key 均已移除，仅保留 `.env.example` 占位配置。
+大模型 / AI 应用开发方向的简历作品集。本仓库收录 4 个可写进简历的项目，所有 API Key 均已移除，仅保留 `.env.example` 占位配置。
 
 > 配套简历话术见 [`RESUME.md`](RESUME.md)。
 
@@ -9,6 +9,7 @@
 | [01-campus-qa-assistant](01-campus-qa-assistant/) | 校园智能问答系统 | Python · OpenAI SDK · Prompt 工程 · Gradio · 自动评测 | 30 用例通过率 **23.3% → 100%**，平均得分 **1.7 → 5.0** |
 | [02-ai-audiobook-generator](02-ai-audiobook-generator/) | AI 有声故事生成系统 | Python · Gradio 6 · OpenAI 兼容 API · edge-tts · pydub | 6 组功能 + 4 组边界测试，评分 **11–12/12**，19 个音频、7 张截图 |
 | [03-interactive-story-t2i](03-interactive-story-t2i/) | 交互式冒险故事与文生图工作流 | Python · DeepSeek · 通义万相 · DashScope SDK/HTTP · asyncio | 41 组件 / 37 事件，8 轮分支，6 张真实在线配图 |
+| [04-trade-remedy-nlp](04-trade-remedy-nlp/) | 中文法律文书智能解析与类案检索 | PyTorch · Transformers · RoBERTa · BGE · scikit-learn · Streamlit | 1531 份公告，标注 Kappa **0.94**，融合 macro-F1 **89.30%**，检索 R@5 **80.37%** |
 
 ---
 
@@ -39,6 +40,18 @@
 - 实现 **SDK → HTTP → 本地插画三级降级**，HTTP 通道含异步任务轮询状态机；实测界面 **41 组件 / 37 事件依赖**，连续 **8 轮**分支推进，留存 **6 张真实通义万相在线配图**与 3 组可续玩存档。
 
 **证据**：`03-interactive-story-t2i/output/`、`实验四_交互式冒险故事生成系统_实验报告.docx`
+
+---
+
+## 项目 4：贸易救济公告智能解析与类案检索（中文法律文书 NLP）
+
+- 构建「采集 → 远程监督标注 → 分组划分 → 多层基线 → 主模型 → 融合 → 检索 → 演示」全链路，处理商务部公开进口调查公告 **1531 份**（1997–2026，正文中位 920 字），完成程序阶段 **8 类** / 措施类型 **5 类**多任务分类与以案找案检索。
+- 识别标签来源于标题的**泄漏风险**，输入严格限定正文并保留泄漏对照组量化虚高幅度（**+2.3pt**）；按 `case_id` 分组划分 **1070/151/302**，保证测试集案件完全未出现；120 条分层抽样人工复核，一致率 **95.0%**、Cohen's Kappa **0.9429**。
+- 微调 chinese-roberta-wwm-ext 双头多任务（辅助损失加权 α=0.5，3 种子 macro-F1 **83.87% ±0.008**），并实现概率级融合（α 验证集网格搜索，α=0.35）与特征级拼接两条路线，将 BERT 与强 TF-IDF 基线的差距由 5.7pt 缩小至 **0.3pt**。
+- 自定义 R1/R2 两套可复现相关性标准并手写 R@5 / MRR@10 / nDCG@10 评测：BGE 相较 TF-IDF 在 R1 上 Recall@5 **56.30% → 80.37%**，R2 上 nDCG@10 **47.48% → 63.54%**。
+- 用消融、跨措施类型迁移与 4 组低资源比例交叉验证，得出「模板化法律文本上强词法基线全面优于预训练模型」的可复现结论并给出机制解释——负面结论同样构建了完整证据链。
+
+**证据**：`04-trade-remedy-nlp/out/metrics_fusion.json`、`metrics_hybrid.json`、`metrics_retrieval.json`、`label_quality.txt`、`fig_confusion.png`、`app_shot.png`
 
 ---
 
